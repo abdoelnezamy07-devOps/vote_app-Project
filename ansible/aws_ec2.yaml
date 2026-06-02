@@ -1,0 +1,20 @@
+---
+plugin: aws_ec2
+regions:
+  - us-east-1
+
+keyed_groups:
+  - key: tags.Name
+    separator: ""
+
+hostnames:
+  - ip-address        
+  - private-ip-address 
+
+groups:
+  k8s_cluster: "tags.Name | default('') and 'bastion' not in tags.Name"
+    #compose:
+    #ansible_ssh_common_args: >
+    #if 'bastion' not in tags.Name then
+    #'-o ProxyJump=ubuntu@' + (groups['bastion'] | map('extract', hostvars, 'ansible_host') | first) + ' -o IdentityFile=~/abdo-key'
+    #else ''
